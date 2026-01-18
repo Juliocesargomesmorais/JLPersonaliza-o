@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JL Personalização | Cadernos Personalizados</title>
+<link rel="shortcut icon" href="caderno.png" type="image/x-icon">
+
+<style>
+:root {
+  --bg: #faf7f3;
+  --primary: #4a2f1b;
+  --secondary: #e6ded6;
+  --text: #2b1a10;
+  --muted: rgba(74,47,27,.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  overflow-x: hidden;
+  color: var(--text);
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a { margin-left: 24px; }
+
+.btn {
+  border: 2px solid var(--primary);
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 10vw, 7rem);
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.05;
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 900px;
+  margin: 40px auto 0;
+  border-top: 1px solid rgba(0,0,0,.15);
+  padding-top: 24px;
+  gap: 20px;
+}
+
+.hero img {
+  width: 100%;
+  height: 70vh;
+  object-fit: cover;
+  margin-top: 60px;
+}
+
+/* SEÇÕES */
+section { padding: 120px 24px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+/* FORM */
+form {
+  max-width: 520px;
+  margin: auto;
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover { opacity: .9; }
+
+footer {
+  background: var(--secondary);
+  text-align: center;
+  padding: 40px;
+  font-size: 14px;
+}
+/* TRANSIÇÕES GERAIS */
+* {
+  transition: background-color .3s ease,
+              color .3s ease,
+              transform .3s ease,
+              opacity .3s ease;
+}
+
+/* CARROSSEL */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  margin-top: 60px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.carousel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.carousel img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* SEÇÕES */
+section { padding: 120px 24px; }
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.08);
+}
+/* GALERIA */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.galeria-item {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 280px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.05);
+  transition: transform .3s ease;
+}
+
+.galeria-item:hover {
+  transform: scale(1.03);
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+}
+/* ========================= */
+/* RESPONSIVIDADE */
+/* ========================= */
+
+/* TABLETS */
+@media (max-width: 1024px) {
+
+  .hero h1 {
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: -2px;
+  }
+
+  .hero img,
+  .carousel {
+    height: 55vh;
+  }
+
+  section {
+    padding: 80px 24px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 768px) {
+
+  /* HEADER / NAV */
+  nav {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  nav div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    margin-left: 0;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 16px 60px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    letter-spacing: -1px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content a {
+    margin-top: 16px;
+  }
+
+  /* CARROSSEL */
+  .carousel {
+    height: 45vh;
+    margin-top: 40px;
+  }
+
+  /* SEÇÕES */
+  section {
+    padding: 60px 16px;
+  }
+
+  /* CARDS */
+  .grid {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  /* GALERIA */
+  .galeria-item {
+    height: 220px;
+  }
+
+  /* FORM */
+  form {
+    padding: 24px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+   .hero h1 {
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+    padding: 0 8px;
+  }
+
+  .carousel {
+    height: 38vh;
+  }
+
+  footer {
+    padding: 24px;
+    font-size: 12px;
+  }
+}
+
+
+
+</style>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".carousel img");
+  let index = 0;
+
+  setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+  }, 4000);
+});
+</script>
+<script>
+function enviarWhatsApp(event) {
+  event.preventDefault();
+
+  const nome = document.getElementById("nome").value;
+  const modelo = document.getElementById("modelo").value;
+  const detalhes = document.getElementById("detalhes").value;
+
+  const numeroWhatsApp = "5531985640036";
+
+  const mensagem = 
+`Olá! 😊
+Meu nome é ${nome}.
+
+Gostaria de solicitar um caderno personalizado.
+
+📘 Modelo: ${modelo}
+📝 Detalhes: ${detalhes || "Não informado"}
+
+Aguardo retorno. Obrigado!`;
+
+  const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <strong>Cadernos Personalizados</strong>
+      <div>
+  <a href="#inicio">Início</a>
+  <a href="#modelos">Modelos</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#solicitar" class="btn">Solicitar</a>
+</div>
+
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <h1> JL Personalização</h1>
+
+  <div class="hero-content">
+    <div>
+      <h2>Cadernos Personalizados</h2>
+      <p style="opacity:.7">
+        Transforme suas memórias em peças únicas.<br>
+        Feito à mão, com alma e precisão.
+      </p>
+    </div>
+
+    <a href="#solicitar" class="btn">Criar meu caderno →</a>
+  </div>
+
+<div class="carousel">
+  <img src="https://static.wixstatic.com/media/93bd54_b61b04af9989493f98a6b8e4479db30f~mv2.png" class="active">
+  <img src="https://4.bp.blogspot.com/-SXDW-iY7jBE/V9dE_qUs8DI/AAAAAAAAETw/t8D_hjofUMEJLc8PRcKTK6w9t_m9aIniwCLcB/s1600/o%2Bsegredo%2Bdas%2Bcores%2Bpara%2Bo%2Bseu%2Bneg%25C3%25B3cio.png">
+  <img src="933927358979.jpg">
+</div>
+
+</section>
+
+<section id="modelos">
+  <div class="container">
+    <h2>Modelos</h2>
+
+    <div class="grid" style="margin-top:40px;">
+      
+      <!-- MODELO 1 -->
+      <div class="card">
+        <img src="https://static.wixstatic.com/media/93bd54_7732e27dce744c9da211b5aa0be4b81c~mv2.png">
+        <h3>Caderno com Personalização na Parte da Frente</h3>
+        <p style="opacity:.75; margin-top:10px; line-height:1.5;">
+          Ideal para quem já possui um caderno e deseja renová-lo.
+          A personalização é feita apenas na capa frontal, com nome,
+          imagem, frase ou tema escolhido pelo cliente.
+        </p>
+        <strong style="display:block; margin-top:12px;">
+          Valores a combinar 
+        </strong>
+      </div>
+
+      <!-- MODELO 2 -->
+      <div class="card">
+        <img src="https://static.wixstatic.com/media/93bd54_b9d875e9f08d47f5b967ae48e05e8b4d~mv2.png">
+        <h3>Caderno com Personalização Frente e Verso</h3>
+        <p style="opacity:.75; margin-top:10px; line-height:1.5;">
+          Perfeito para quem quer um acabamento completo.
+          A capa frontal e a parte de trás recebem personalização,
+          garantindo um visual harmonioso e exclusivo.
+        </p>
+        <strong style="display:block; margin-top:12px;">
+                    Valores a combinar 
+      </div>
+
+      <!-- MODELO 3 -->
+      <div class="card">
+        <img src="https://static.wixstatic.com/media/93bd54_c7befc58cfe9432f9fe442fd7a4df23d~mv2.png">
+        <h3>Caderno Novo e Totalmente Personalizado</h3>
+        <p style="opacity:.75; margin-top:10px; line-height:1.5;">
+          Opção completa para quem deseja um caderno do zero.
+          Inclui caderno novo, capas personalizadas e acabamento artesanal,
+          feito sob medida.
+        </p>
+        <strong style="display:block; margin-top:12px;">
+          Valores a combinar 
+        </strong>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="galeria" style="background:white;">
+  <div class="container">
+    <h2>Galeria de Cadernos</h2>
+    <p style="opacity:.7; max-width:600px;">
+      Alguns exemplos de cadernos personalizados produzidos artesanalmente,
+      cada um pensado com cuidado e exclusividade.
+    </p>
+
+    <div class="galeria-grid">
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.45 (1).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.45 (2).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.45.jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.46 (1).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.46 (2).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.46 (3).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.46.jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.47 (1).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.47 (2).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.24.47.jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.33.34 (1).jpeg">
+  </div>
+
+  <div class="galeria-item">
+    <img src="WhatsApp Image 2026-01-18 at 18.33.34.jpeg">
+  </div>
+
+</div>
+
+  </div>
+</section>
+
+
+<section id="solicitar" style="background:var(--secondary);">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:40px;">Solicitar Caderno</h2>
+
+    <form onsubmit="enviarWhatsApp(event)">
+      <input type="text" id="nome" placeholder="Seu nome" required>
+
+      <select id="modelo" required>
+        <option value="">Escolha o modelo</option>
+        <option>Caderno com Personalização na Parte da Frente</option>
+        <option>Caderno com Personalização Frente e Verso</option>
+        <option>Caderno Novo e Totalmente Personalizado</option>
+      </select>
+
+      <textarea id="detalhes" rows="5" placeholder="Conte como você imagina seu caderno"></textarea>
+
+      <button type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+© 2026 • JL Personalização • Cadernos Artesanais
